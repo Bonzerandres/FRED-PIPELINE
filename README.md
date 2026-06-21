@@ -40,33 +40,7 @@ Reference series (not scored): `USREC` (NBER recession flag, used for back-testi
 
 ##  Architecture
 
-    
-    ┌────────────────────────────┐
-    │  FRED                       │  Federal Reserve Economic Data
-    │  14 series                  │  public CSV endpoint — no API key
-    └──────────────┬─────────────┘
-                   │
-                   ▼
-      HTTPS pull (daily, 11:00 UTC)
-    ┌────────────────────────────┐
-    │  MotherDuck Flight          │  serverless Python ELT on MD compute
-    │  fred_ingest_flight         │  (2 vCPU / 16 GB, pinned deps)
-    └──────────────┬─────────────┘
-                   │
-                   ▼
-               bulk load
-    ┌────────────────────────────┐
-    │  MotherDuck (DuckDB)        │  my_db.fred
-    │  • observations (42k+ rows) │
-    │  • series_meta              │
-    │  • SQL view marts           │
-    └──────────────┬─────────────┘
-                   │
-                   ▼
-                  SQL
-    ┌────────────────────────────┐
-    │  Hex                        │  interactive dashboard + explanations
-    └────────────────────────────┘
+![Architecture](assets/architecture.svg)
 
 ##  Repository layout
 
