@@ -40,32 +40,30 @@ Reference series (not scored): `USREC` (NBER recession flag, used for back-testi
 
 ##  Architecture
 
-```
-            ┌─────────────┐
-            │    FRED      │  Federal Reserve Economic Data
-            │ (14 series)  │  public CSV endpoint — no API key required
-            └──────┬───────┘
-                   │  HTTPS pull (daily, 11:00 UTC)
-                   ▼
-        ┌──────────────────────┐
-        │  MotherDuck Flight    │  serverless Python ELT on MD compute
-        │  fred_ingest_flight   │  (2 vCPU / 16 GB, pinned deps)
-        └──────────┬───────────┘
-                   │  bulk load
-                   ▼
-        ┌──────────────────────┐
-        │  MotherDuck (DuckDB)  │  my_db.fred
-        │  • observations (42k+ rows, tidy)
-        │  • series_meta
-        │  └─ SQL view marts:
-        │  signals_latest · yield_curve · monthly
-        │   monthly_panel · recession_score · recession_score_pct
-        └──────────┬───────────┘
-                   │  SQL
-                   ▼
-            ┌─────────────┐
-            │     Hex      │  interactive dashboard + written explanations
-            └─────────────┘
+```mermaid
+flowchart TD
+    FRED["FRED — Federal Reserve Economic Data<br/>14 series · public CSV endpoint · no API key"]
+    Flight["MotherDuck Flight — fred_ingest_flight<br/>Serverless Python ELT · daily 11:00 UTC · 2 vCPU / 16 GB"]
+    DB[("MotherDuck · DuckDB<br/>my_db.fred")]
+    Raw["Raw tables<br/>observations (42k+ rows) · series_meta"]
+    Marts["SQL view marts<br/>signals_latest · yield_curve · monthly<br/>monthly_panel · recession_score · recession_score_pct"]
+    Hex["Hex<br/>Interactive dashboard + written explanations"]
+
+    FRED -->|"HTTPS pull"| Flight
+    Flight -->|"bulk load"| DB
+    DB --> Raw
+    DB --> Marts
+    Marts -->|"SQL"| Hex
+
+    classDef source  fill:#2E86AB,stroke:#1b5876,color:#ffffff;
+    classDef compute fill:#6E44FF,stroke:#4a2fb0,color:#ffffff;
+    classDef store   fill:#E4A11B,stroke:#a8760f,color:#1a1a1a;
+    classDef viz     fill:#E4572E,stroke:#a63a1c,color:#ffffff;
+
+    class FRED source
+    class Flight compute
+    class DB,Raw,Marts store
+    class Hex viz
 ```
 
 See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the design rationale.
