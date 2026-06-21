@@ -1,4 +1,4 @@
-# 📉 FRED Recession Radar
+#  FRED Recession Radar
 
 > An end-to-end data engineering pipeline that tracks **8 leading US recession indicators** from the Federal Reserve (FRED), models them into a single **0–100 recession score**, and serves a live dashboard — all on a serverless DuckDB/MotherDuck stack.
 
@@ -6,7 +6,7 @@
 
 ---
 
-## 🎯 What it does
+##  What it does
 
 Every morning a serverless **MotherDuck Flight** pulls 14 macro time series from FRED, loads them into MotherDuck, and rebuilds a set of SQL views. The headline output is a composite **Recession Score**: the share of 8 independent recession signals currently "flashing red," from 0 to 100.
 
@@ -21,7 +21,7 @@ The signal cleanly separates recessions from expansions, peaking at **87.5** in 
 
 ---
 
-## 🧮 The 8 signals
+##  The 8 signals
 
 | # | Signal | FRED series | Flashing when… | Why it matters |
 |---|--------|-------------|----------------|----------------|
@@ -38,7 +38,7 @@ Reference series (not scored): `USREC` (NBER recession flag, used for back-testi
 
 ---
 
-## 🏗️ Architecture
+##  Architecture
 
 ```
             ┌─────────────┐
@@ -58,8 +58,8 @@ Reference series (not scored): `USREC` (NBER recession flag, used for back-testi
         │  • observations (42k+ rows, tidy)
         │  • series_meta
         │  └─ SQL view marts:
-        │     signals_latest · yield_curve · monthly
-        │     monthly_panel · recession_score · recession_score_pct
+        │  signals_latest · yield_curve · monthly
+        │   monthly_panel · recession_score · recession_score_pct
         └──────────┬───────────┘
                    │  SQL
                    ▼
@@ -72,7 +72,7 @@ See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the design rationale.
 
 ---
 
-## 📂 Repository layout
+##  Repository layout
 
 ```
 fred-recession-radar/
@@ -94,7 +94,7 @@ fred-recession-radar/
 
 ---
 
-## 🚀 Quickstart
+##  Quickstart
 
 **You need:** a free [MotherDuck](https://motherduck.com) account. A [FRED API key](https://fred.stlouisfed.org/docs/api/api_key.html) is **optional** — the pipeline defaults to FRED's public CSV download endpoint.
 
@@ -110,7 +110,7 @@ Full walkthrough in [`docs/SETUP.md`](docs/SETUP.md).
 
 ---
 
-## 🔎 Sample queries
+##  Sample queries
 
 ```sql
 -- Today's recession score
@@ -131,7 +131,7 @@ WHERE inverted_10y3m = 1 ORDER BY observation_date DESC;
 
 ---
 
-## 🧠 Engineering notes
+##  Engineering notes
 
 - **Serverless ELT** — no Airflow, no servers. The Flight runs on MotherDuck compute and self-installs pinned dependencies, so a run is fully reproducible.
 - **Tidy raw, wide marts** — raw data is stored long (`series_id, observation_date, value`) and reshaped into wide analytical panels in SQL, keeping ingestion dumb and transforms declarative.
@@ -139,8 +139,4 @@ WHERE inverted_10y3m = 1 ORDER BY observation_date DESC;
 - **Idempotent** — every run is `CREATE OR REPLACE`, so re-runs and back-fills are safe.
 - **Validated, not vibes** — the composite is scored against NBER ground truth (see table above) rather than asserted.
 
----
 
-## ⚠️ Disclaimer
-
-This is a data-engineering portfolio project for educational purposes. The recession score is a transparent heuristic, **not** investment advice or an official forecast. Data © Federal Reserve Bank of St. Louis (FRED).
