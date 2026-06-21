@@ -39,8 +39,8 @@ CREATE SECRET fred IN motherduck (
 The flight reads `FRED_FRED_API_KEY` automatically and switches to the JSON API.
 
 ## 4. Build the Hex dashboard
-Add MotherDuck as a Hex data connection, then follow `hex/HEX_DASHBOARD.md`
-cell-by-cell. Publish as an app and screenshot it into `assets/` for the README.
+Open the published Hex app:
+[Recession Radar by Andres Del Orbe](https://app.hex.tech/019a4fe5-4312-7005-9a55-4aa99649edea/app/Recession-Radar-by-ANDRES-DEL-ORBE-033cJi2OIzONdhz7KphR0C/latest#what-this-number-means).
 
 ## Troubleshooting
 | Symptom | Fix |

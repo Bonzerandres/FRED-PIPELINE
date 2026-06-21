@@ -4,6 +4,8 @@
 
 **Stack:** FRED (source) → **MotherDuck Flights** (serverless Python ELT) → **DuckDB SQL marts** → **Hex** (visualization & narrative)
 
+**Live dashboard:** [Recession Radar by Andres Del Orbe](https://app.hex.tech/019a4fe5-4312-7005-9a55-4aa99649edea/app/Recession-Radar-by-ANDRES-DEL-ORBE-033cJi2OIzONdhz7KphR0C/latest#what-this-number-means)
+
 ---
 
 ##  What it does
@@ -77,8 +79,6 @@ fred-recession-radar/
 │   └── requirements.txt        # pinned deps installed on MD compute
 ├── sql/
 │   └── marts.sql               # canonical DuckDB SQL for the analytical views
-├── hex/
-│   └── HEX_DASHBOARD.md        # cell-by-cell Hex build spec (SQL + charts + copy)
 ├── docs/
 │   ├── ARCHITECTURE.md
 │   └── SETUP.md                # step-by-step deploy guide
@@ -100,7 +100,7 @@ fred-recession-radar/
    ```sql
    CREATE SECRET fred IN motherduck (TYPE flights, PARAMS MAP {'FRED_API_KEY': 'your_key'});
    ```
-4. **Connect Hex** to MotherDuck and build the dashboard from [`hex/HEX_DASHBOARD.md`](hex/HEX_DASHBOARD.md).
+4. **Open the live Hex dashboard:** [Recession Radar by Andres Del Orbe](https://app.hex.tech/019a4fe5-4312-7005-9a55-4aa99649edea/app/Recession-Radar-by-ANDRES-DEL-ORBE-033cJi2OIzONdhz7KphR0C/latest#what-this-number-means).
 
 Full walkthrough in [`docs/SETUP.md`](docs/SETUP.md).
 
